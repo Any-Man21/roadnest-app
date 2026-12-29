@@ -1,21 +1,20 @@
 "use client";
 
-import { motion } from "framer-motion";
 import BookingCardForm from "./BookingCardForm";
 import { formatRange } from "@/lib/date";
 
 const STATUS_STYLE = {
   available: {
     label: "Available",
-    cls: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+    cls: "bg-go-soft text-go border-go/30",
   },
   unavailable: {
     label: "Unavailable",
-    cls: "bg-red-500/10 text-red-400 border-red-500/20",
+    cls: "bg-brake-soft text-brake border-brake/35",
   },
   maintenance: {
     label: "Maintenance",
-    cls: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+    cls: "bg-amber-soft text-amber-ink border-amber-ink/25",
   },
 };
 
@@ -36,15 +35,13 @@ export default function BookingCard({ car }) {
   const extra = bookedRanges.length - shown.length;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      className="p-6 rounded-3xl bg-[#0b1626] border border-white/10 shadow-2xl"
+    <div
+      className="p-6 rounded-2xl bg-card border border-line"
     >
       <div className="flex justify-between items-start gap-3 mb-6">
         <div className="min-w-0">
-          <h3 className="text-xl font-bold text-white truncate">{name}</h3>
-          <p className="text-slate-400 text-sm">Premium Rental</p>
+          <h3 className="text-xl font-bold text-ink truncate">{name}</h3>
+          <p className="text-soft text-sm">Rent by the day, up to 7 days</p>
         </div>
         <span
           className={`shrink-0 px-3 py-1 rounded-full text-xs font-medium border ${st.cls}`}
@@ -53,39 +50,39 @@ export default function BookingCard({ car }) {
         </span>
       </div>
 
-      <div className="bg-white/5 rounded-2xl p-4 mb-6 border border-white/5">
+      <div className="bg-well rounded-2xl p-4 mb-6 border border-line">
         <div className="flex justify-between items-center">
-          <span className="text-slate-400 text-sm">Price per day</span>
+          <span className="text-soft text-sm">Price per day</span>
           <div className="text-right">
-            <span className="text-2xl font-bold text-blue-400">
+            <span className="text-3xl font-bold text-ink">
               ${pricePerDay}
             </span>
-            <span className="text-slate-500 text-xs ml-1">/day</span>
+            <span className="text-faint text-xs ml-1">a day</span>
           </div>
         </div>
       </div>
 
       {bookedRanges.length > 0 && (
-        <div className="mb-6 rounded-2xl border border-red-400/20 bg-red-500/5 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-red-300">
+        <div className="mb-6 rounded-2xl border border-brake/35 bg-brake-soft p-4">
+          <p className="text-xs font-semibold tracking-wider text-brake">
             Already booked
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             {shown.map((r) => (
               <span
                 key={r.startDate}
-                className="rounded-lg bg-red-500/10 px-2.5 py-1 text-xs text-red-200"
+                className="rounded-lg bg-card px-2.5 py-1 text-xs text-brake"
               >
                 {formatRange(r.startDate, r.endDate)}
               </span>
             ))}
             {extra > 0 && (
-              <span className="rounded-lg bg-white/5 px-2.5 py-1 text-xs text-slate-300">
+              <span className="rounded-lg bg-well px-2.5 py-1 text-xs text-soft">
                 +{extra} more
               </span>
             )}
           </div>
-          <p className="mt-2 text-[11px] text-slate-500">
+          <p className="mt-2 text-xs text-faint">
             These dates are blocked in the calendar.
           </p>
         </div>
@@ -103,9 +100,9 @@ export default function BookingCard({ car }) {
           bookedRanges={bookedRanges}
         />
       </div>
-      <p className="text-center text-[10px] text-slate-500 mt-4">
-        Free cancellation up to 24h before pickup.
+      <p className="text-center text-xs text-faint mt-4">
+        Free to cancel within 24 hours of booking.
       </p>
-    </motion.div>
+    </div>
   );
 }

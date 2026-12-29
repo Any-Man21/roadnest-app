@@ -1,0 +1,354 @@
+/* ---------- odometer ---------- */
+.odo {
+  display: inline-flex;
+  gap: 4px;
+  padding: 7px;
+  border-radius: 0.8rem;
+  background: #0b1211;
+}
+.odo-wheel {
+  position: relative;
+  display: block;
+  width: 0.94em;
+  height: 1.36em;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: #263330;
+  font-size: clamp(2.3rem, 9.4vw, 4rem);
+  font-stretch: 108%;
+  font-weight: 700;
+  line-height: 1.36em;
+  text-align: center;
+}
+.odo-wheel:last-child {
+  background: var(--color-paint);
+  color: var(--color-ink);
+}
+.odo-wheel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0009, transparent 28% 72%, #0009);
+}
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+}
+@media (max-width: 639px) {
+  .stat {
+    display: grid;
+    grid-template-columns: 7.6rem 1fr;
+    align-items: center;
+    
+  }
+  .stat dd {
+    order: -1;
+  }
+}
+.odo-strip {
+  display: block;
+  transition: transform 2.2s cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+.odo-strip > span {
+  display: block;
+  height: 1.36em;
+}
+
+/* ---------- journey ---------- */
+.journey {
+  position: relative;
+  margin-top: 28px;
+  overflow: clip;
+}
+.journey-road {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.journey-road path[data-road] {
+  fill: none;
+}
+.jr-tarmac {
+  stroke-linecap: round;
+  stroke: var(--color-tarmac);
+  stroke-width: 62;
+}
+.jr-lane {
+  stroke: #ffffffb3;
+  stroke-width: 3;
+  stroke-dasharray: 20 16;
+}
+.jr-done {
+  stroke: var(--color-glow);
+  stroke-width: 5;
+}
+.journey-step {
+  position: relative;
+  padding: 0 0 72px 104px;
+}
+.journey-step:last-child {
+  padding-bottom: 30px;
+}
+.journey-step h3 {
+  transition: color 0.35s;
+}
+.journey-step:not([data-on]) h3 {
+  color: var(--color-faint);
+}
+@media (max-width: 767px) {
+  .jr-tarmac {
+    stroke-width: 44;
+  }
+  .journey-road [data-car] > * {
+    transform: scale(0.76);
+  }
+}
+@media (min-width: 900px) {
+  .jr-tarmac {
+    stroke-width: 84;
+  }
+  .journey-step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 42%;
+    min-height: 250px;
+    padding: 0;
+  }
+  .journey-step:last-child {
+    padding: 0;
+  }
+  .journey-step:nth-child(even) {
+    margin-left: 58%;
+  }
+}
+
+/* ---------- the green road sign ---------- */
+.sign {
+  display: grid;
+  gap: 40px 64px;
+  padding: clamp(24px, 4.6vw, 60px);
+  border: 5px solid var(--color-panel);
+  border-radius: 1.6rem;
+  background: var(--color-panel);
+  color: #fff;
+  outline: 3px solid #fff;
+  outline-offset: -12px;
+}
+.sign-total {
+  align-self: center;
+}
+@media (min-width: 960px) {
+  .sign {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+.sign :focus-visible {
+  outline-color: var(--color-glow);
+}
+.lane-range {
+  width: 100%;
+  height: 44px;
+  margin-top: 4px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.lane-range::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--color-glow) var(--at),
+    #ffffff47 var(--at)
+  );
+}
+.lane-range::-moz-range-track {
+  height: 10px;
+  border-radius: 5px;
+  background: #ffffff47;
+}
+.lane-range::-moz-range-progress {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--color-glow);
+}
+.lane-range::-webkit-slider-thumb {
+  width: 32px;
+  height: 32px;
+  margin-top: -11px;
+  appearance: none;
+  border: 5px solid var(--color-glow);
+  border-radius: 50%;
+  background: var(--color-night);
+}
+.lane-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 5px solid var(--color-glow);
+  border-radius: 50%;
+  background: var(--color-night);
+}
+
+/* ---------- reviews ---------- */
+.review-panel {
+  min-height: 330px;
+}
+.review-tabs {
+  display: flex;
+  gap: 8px;
+  margin-inline: calc(clamp(16px, 4vw, 40px) * -1);
+  padding-inline: clamp(16px, 4vw, 40px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.review-tabs button {
+  flex: none;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 0.6rem;
+  color: var(--color-soft);
+  font-size: 1.05rem;
+  font-weight: 560;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.review-tabs button:hover {
+  background: var(--color-well);
+  color: var(--color-ink);
+}
+.review-tabs button[aria-selected="true"] {
+  background: var(--color-press);
+  color: #fff;
+}
+@media (min-width: 1024px) {
+  .review-tabs {
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+  }
+}
+@media (min-width: 640px) {
+  .review-panel {
+    min-height: 260px;
+  }
+}
+
+/* ---------- questions ---------- */
+.faq {
+  overflow-x: clip;
+}
+.faq details {
+  border-bottom: 1px solid var(--color-edge);
+  interpolate-size: allow-keywords;
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 68px;
+  padding: 14px 0;
+  font-size: 1.22rem;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary:hover {
+  color: var(--color-sign);
+}
+.faq summary svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s var(--ease-road);
+}
+.faq details[open] summary svg {
+  transform: rotate(180deg);
+}
+.faq details p {
+  max-width: 62ch;
+  padding-bottom: 24px;
+  color: var(--color-soft);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.faq details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.35s var(--ease-road),
+    content-visibility 0.35s allow-discrete;
+}
+.faq details[open]::details-content {
+  block-size: auto;
+}
+
+[data-theme="dark"] .odo {
+  background: #060b14;
+}
+[data-theme="dark"] .odo-wheel:not(:last-child) {
+  background: #14233d;
+}
+[data-theme="dark"] .sign .btn-paint {
+  background: #fff;
+  color: #0c2247;
+}
+[data-theme="dark"] .sign .btn-paint:hover {
+  background: #dbe9ff;
+}
+[data-theme="dark"] .jr-done {
+  filter: drop-shadow(0 0 6px #3aa0ffb3);
+}
+
+/* ---------- things that move with the scroll ----------
+   Tied to the scroll position itself, so they cost no JavaScript and never
+   run ahead of the reader. Older browsers just show the finished state. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* the quote lights up word by word */
+    .lit {
+      animation: lit linear both;
+      animation-timeline: view();
+      animation-range: cover calc(12% + var(--at) * 26%) cover
+        calc(22% + var(--at) * 26%);
+    }
+    /* the road sign swings up as you drive towards it */
+    .sign {
+      transform-origin: 50% 100%;
+      animation: sign-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    /* questions slide in from alternate sides of the road */
+    .faq details {
+      animation: lane-change linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes lit {
+  from {
+    opacity: 0.22;
+  }
+}
+@keyframes sign-up {
+  from {
+    transform: perspective(1200px) rotateX(24deg) scale(0.92);
+  }
+}
+@keyframes lane-change {
+  from {
+    transform: translateX(56px);
+  }
+}

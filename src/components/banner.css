@@ -1,0 +1,340 @@
+/* registered, so the sky behind the headline can fade from place to place */
+@property --veil {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a9cfe2;
+}
+.hero {
+  --veil: var(--veil-day);
+  position: relative;
+  /* the line of copy slides in from the right */
+  overflow-x: clip;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: min(calc(100svh - 68px), 880px);
+  color: var(--color-ink);
+  transition:
+    color 0.5s,
+    --veil 0.9s;
+}
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 62% 74% at 14% 12%,
+    var(--veil) 34%,
+    transparent
+  );
+  opacity: 0.9;
+}
+.hero-dark,
+[data-theme="dark"] .hero {
+  color: #fff;
+}
+[data-theme="dark"] .hero {
+  --veil: var(--veil-night);
+}
+.hero-stage {
+  z-index: -1;
+  --poster-w: 46%;
+  --poster-x: 68%;
+}
+.hero-drag {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.hero-drag:active {
+  cursor: grabbing;
+}
+.hero-copy {
+  position: relative;
+  pointer-events: none;
+  padding-top: clamp(24px, 5.2vh, 60px);
+}
+.hero-title {
+  max-width: 11.5em;
+  font-size: clamp(2.35rem, 5.4vw, 4.9rem);
+}
+/* the two lines rise into place, one after the other */
+.hero-rise {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.hero-rise > span {
+  display: inline-block;
+  animation: rise 0.9s var(--ease-road) backwards;
+}
+.hero-rise:nth-child(2) > span {
+  animation-delay: 0.09s;
+}
+@keyframes rise {
+  from {
+    transform: translateY(125%);
+  }
+}
+.hero-panel {
+  animation: panel-in 0.8s 0.15s var(--ease-road) backwards;
+}
+@keyframes panel-in {
+  from {
+    transform: translateY(46px);
+  }
+}
+.hero-line {
+  max-width: 27em;
+  margin-top: 1rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.4;
+  animation: line-in 0.7s var(--ease-road);
+}
+.hero-line strong {
+  font-weight: 700;
+}
+
+.hero-panel-wrap {
+  position: relative;
+  pointer-events: none;
+  padding-bottom: clamp(14px, 3vh, 32px);
+}
+.hero-panel-wrap > * {
+  pointer-events: auto;
+}
+.hero-pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 10px auto;
+  border-radius: 50%;
+  background: #0b162699;
+  color: #fff;
+  cursor: pointer;
+}
+.hero-panel {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 1.1rem;
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow: 0 24px 50px -30px #0008;
+}
+
+.rail {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail-item {
+  position: relative;
+  display: grid;
+  flex: 1 0 96px;
+  justify-items: center;
+  align-content: end;
+  gap: 4px;
+  min-height: 72px;
+  padding: 8px 8px 9px;
+  border-radius: 0.6rem;
+  color: var(--color-soft);
+  font-size: 0.94rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.rail-item svg {
+  width: 74px;
+  color: var(--color-mute);
+  --glass: var(--color-card);
+  transition:
+    color 0.2s,
+    transform 0.45s var(--ease-road);
+}
+.rail-any {
+  display: flex;
+}
+.rail-any svg {
+  width: 46px;
+}
+.rail-any svg + svg {
+  margin-left: -8px;
+}
+.rail-item[data-shown="true"] svg {
+  color: var(--color-ink);
+  transform: translateX(4px);
+}
+.rail-item[data-shown="true"] {
+  color: var(--color-ink);
+}
+.rail-item[aria-checked="true"] {
+  background: var(--color-sign-fill);
+  color: #fff;
+}
+.rail-item[aria-checked="true"] svg {
+  color: #fff;
+  --glass: var(--color-sign-fill);
+}
+@media (hover: hover) {
+  .rail-item:hover:not([aria-checked="true"]) {
+    background: var(--color-well);
+    color: var(--color-ink);
+  }
+  .rail-item:hover svg {
+    transform: translateX(4px);
+  }
+}
+.rail-item:focus-visible {
+  outline-offset: -3px;
+}
+
+.hero-search {
+  position: relative;
+  display: flex;
+  gap: 10px;
+}
+.hero-field {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 54px;
+  padding: 0 6px 0 16px;
+  border: 1px solid var(--color-edge);
+  border-radius: 0.7rem;
+  background: var(--color-field);
+}
+.hero-field:focus-within {
+  border-color: var(--color-sign);
+  box-shadow: 0 0 0 1px var(--color-sign);
+}
+.hero-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  font-size: 1.05rem;
+  outline: none;
+}
+.hero-field input::placeholder,
+.hero-field-phone {
+  color: var(--color-faint);
+}
+.hero-field-phone {
+  display: none;
+}
+.hero-go {
+  flex: 0 0 auto;
+  min-width: 210px;
+  height: 54px;
+}
+.hero-suggest {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 20;
+  max-height: min(400px, 48vh);
+  overflow-y: auto;
+  border-radius: 0.9rem;
+  background: var(--color-card);
+  box-shadow: 0 24px 60px -20px #0007;
+  animation: pop-in 0.22s var(--ease-road);
+}
+
+.sheet-back {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--color-scrim);
+  animation: fade-in 0.2s;
+}
+.sheet {
+  max-height: 100dvh;
+  overflow: hidden;
+  border-radius: 0 0 1.1rem 1.1rem;
+  background: var(--color-card);
+  color: var(--color-ink);
+  padding-top: env(safe-area-inset-top);
+  animation: pop-in 0.25s var(--ease-road);
+}
+.sheet-list {
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (max-width: 720px) {
+  .hero-veil {
+    background: linear-gradient(var(--veil) 16%, transparent 46%);
+  }
+  .hero {
+    min-height: max(560px, min(calc(100svh - 60px), 800px));
+  }
+  .hero-stage {
+    --poster-w: 86%;
+    --poster-x: 50%;
+  }
+  .hero-title {
+    font-size: clamp(2.05rem, 9.6vw, 3rem);
+  }
+  .hero-line {
+    margin-top: 0.7rem;
+  }
+  .hero-panel-wrap {
+    padding-inline: 10px;
+    padding-bottom: 10px;
+  }
+  .hero-panel {
+    padding: 8px;
+  }
+  .rail {
+    margin-inline: -8px;
+    padding-inline: 8px;
+  }
+  .hero-field:not(.hero-field-phone) {
+    display: none;
+  }
+  .hero-field-phone {
+    display: flex;
+    font-size: 1rem;
+  }
+  .hero-field,
+  .hero-go {
+    height: 50px;
+  }
+  .hero-go {
+    min-width: 0;
+    padding-inline: 1rem;
+  }
+  .hero-pause {
+    margin-bottom: 6px;
+  }
+}
+
+/* phones on their side: put the panel beside nothing, keep it small */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    min-height: 420px;
+  }
+  .hero-title {
+    font-size: 2rem;
+  }
+}

@@ -1,10 +1,4 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import { barlow } from "./fonts";
-import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
 
 const FAQS = [
   {
@@ -34,98 +28,32 @@ const FAQS = [
 ];
 
 export default function Faq() {
-  const [open, setOpen] = useState(0);
-
   return (
-    <section
-      className={`${barlow.className} relative isolate overflow-hidden bg-[#060b14] px-4 py-16 text-white sm:px-6 sm:py-24`}
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/3 top-1/4 -z-10 h-80 w-80 rounded-full bg-blue-500/10 blur-[110px]"
-      />
-
-      <div className="mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <Reveal>
-          <SectionHeading
-            eyebrow="FAQ"
-            title="Questions,"
-            accent="answered"
-            text="Everything you need to know before your first booking or your first listing."
-          />
-
-          <div className="mt-8 rounded-3xl border border-white/10 bg-white/[0.04] p-6">
-            <p className="text-lg font-semibold">Still have questions?</p>
-            <p className="mt-1 text-sm text-slate-400">
-              Our team replies around the clock.
-            </p>
-            <Link
-              href="/contact"
-              className="mt-5 inline-flex h-11 items-center rounded-full bg-gradient-to-br from-blue-400 to-blue-600 px-6 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:-translate-y-0.5 hover:shadow-blue-500/50"
-            >
+    <section className="py-16 sm:py-24">
+      <div className="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[320px_1fr]">
+        <div>
+          <h2 className="badge-type text-4xl sm:text-5xl">Before you book</h2>
+          <p className="mt-4 text-lg text-soft">
+            Can’t find your answer?{" "}
+            <Link href="/contact" className="link">
               Contact us
             </Link>
-          </div>
-        </Reveal>
-
-        <Reveal delay={120}>
-          <div className="space-y-3">
-            {FAQS.map((item, i) => {
-              const isOpen = open === i;
-
-              return (
-                <div
-                  key={item.q}
-                  className={`rounded-2xl border transition-colors duration-300 ${
-                    isOpen
-                      ? "border-blue-400/40 bg-blue-500/[0.06]"
-                      : "border-white/10 bg-white/[0.03] hover:border-white/20"
-                  }`}
-                >
-                  <h3>
-                    <button
-                      type="button"
-                      id={`faq-btn-${i}`}
-                      aria-expanded={isOpen}
-                      aria-controls={`faq-panel-${i}`}
-                      onClick={() => setOpen(isOpen ? -1 : i)}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold sm:text-lg"
-                    >
-                      {item.q}
-                      <span
-                        aria-hidden="true"
-                        className={`grid size-8 shrink-0 place-items-center rounded-full border text-lg transition-all duration-300 ${
-                          isOpen
-                            ? "rotate-45 border-blue-400/40 bg-blue-500/20 text-blue-300"
-                            : "border-white/15"
-                        }`}
-                      >
-                        +
-                      </span>
-                    </button>
-                  </h3>
-
-                  <div
-                    id={`faq-panel-${i}`}
-                    role="region"
-                    aria-labelledby={`faq-btn-${i}`}
-                    className={`grid transition-all duration-300 ease-out ${
-                      isOpen
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <p className="px-5 pb-5 text-sm leading-7 text-slate-400 sm:text-base">
-                        {item.a}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </Reveal>
+            , day or night.
+          </p>
+        </div>
+        <div className="faq">
+          {FAQS.map((item, i) => (
+            <details key={item.q} name="faq" open={i === 0}>
+              <summary>
+                {item.q}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M5 9l7 7 7-7" />
+                </svg>
+              </summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

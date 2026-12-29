@@ -1,6 +1,132 @@
-
 @import "tailwindcss";
 @import "@heroui/styles";
+
+/* =====================================
+   TOKENS
+   Named after the road, because that is where the colours come from:
+   haze (page), tarmac (text), lane paint (main action),
+   road-sign green (links, available), brake light (danger).
+===================================== */
+
+@theme {
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+
+  --color-page: #e8eeed;
+  --color-card: #fafcfb;
+  --color-ink: #17211f;
+  --color-soft: #475654;
+  --color-faint: #5c6a68;
+  --color-line: #17211f21;
+  --color-edge: #17211f3d;
+  --color-well: #17211f0d;
+
+  --color-field: #ffffff; /* inputs */
+  --color-plate: #d5dfdd; /* behind photos */
+  --color-mute: #8fa09d; /* resting car drawings */
+  --color-tarmac: #434e4c;
+  --color-night: #17211f; /* footer, stats, dark panels */
+  --color-press: #17211f; /* dark buttons, chosen tab */
+  --color-scrim: #17211f99;
+
+  --color-paint: #ffc629;
+  --color-paint-deep: #f2b200;
+  --color-glow: #ffc629; /* paint, when it is text or a line on a dark panel */
+  --color-band: #ffc629; /* the founder's quote */
+  --color-panel: #0b6b50; /* the earnings sign */
+  --color-sign: #0b6b50;
+  --color-sign-deep: #075440;
+  --color-sign-soft: #d8eae2;
+  --color-sign-fill: #0b6b50; /* sits under white text */
+  --color-go: #0b6b50; /* available, delivered, earned */
+  --color-go-soft: #d8eae2;
+  --color-brake: #bf2a20;
+  --color-brake-deep: #a11f16;
+  --color-brake-soft: #f8e2de;
+  --color-brake-fill: #bf2a20;
+  --color-star: #d99a00;
+  --color-amber-ink: #7c5200;
+  --color-amber-soft: #fbecc4;
+  --color-info: #1b5f8c;
+  --color-info-soft: #dbe9f2;
+  --color-done: #4a5290;
+  --color-done-soft: #e3e5f3;
+
+  --shadow-lift: 0 1px 2px #17211f14, 0 18px 40px -24px #17211f59;
+  --ease-road: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+/* The original RoadNest navy, and the theme everyone starts with. */
+[data-theme="dark"] {
+  --color-page: #05080f;
+  --color-card: #0b1626;
+  --color-ink: #f3f7fd;
+  --color-soft: #a9b8ce;
+  --color-faint: #8a9ab2;
+  --color-line: #78a0dc29;
+  --color-edge: #78a0dc52;
+  --color-well: #78a0dc1a;
+
+  --color-field: #0e1b30;
+  --color-plate: #122036;
+  --color-mute: #5f7aa3;
+  --color-tarmac: #17243b;
+  --color-night: #0b1626;
+  --color-press: #1f6fe0;
+  --color-scrim: #02060ccc;
+
+  --color-paint: #1f6fe0;
+  --color-paint-deep: #1a60c6;
+  --color-glow: #3aa0ff;
+  --color-band: #0c2247;
+  --color-panel: #0e2c5c;
+  --color-sign: #5ab0ff;
+  --color-sign-deep: #9ad0ff;
+  --color-sign-soft: #0f2849;
+  --color-sign-fill: #1f6fe0;
+  --color-go: #3ddc9f;
+  --color-go-soft: #0b2b2a;
+  --color-brake: #ff8080;
+  --color-brake-deep: #b91c1c;
+  --color-brake-soft: #2e141d;
+  --color-brake-fill: #d32f2f;
+  --color-amber-ink: #fcc64a;
+  --color-amber-soft: #2c2413;
+  --color-info: #7dd3fc;
+  --color-info-soft: #0c2b40;
+  --color-done: #b3bdff;
+  --color-done-soft: #1c2246;
+
+  --shadow-lift: 0 1px 2px #0006, 0 24px 48px -24px #000c;
+}
+
+/* HeroUI components (forms, modals, calendars) use the same colours */
+:root,
+.light,
+.dark,
+[data-theme] {
+  --background: var(--color-page);
+  --foreground: var(--color-ink);
+  --surface: var(--color-card);
+  --overlay: var(--color-card);
+  --muted: var(--color-faint);
+  --default: color-mix(in srgb, var(--color-ink) 9%, var(--color-card));
+  --default-foreground: var(--color-ink);
+  --accent: var(--color-paint);
+  --accent-foreground: var(--color-ink);
+  --accent-soft: color-mix(in srgb, var(--color-paint) 28%, transparent);
+  --accent-soft-foreground: var(--color-ink);
+  --danger: var(--color-brake);
+  --success: var(--color-go);
+  --success-foreground: #fff;
+  --focus: var(--color-sign);
+  --border: var(--color-line);
+  --field-background: var(--color-field);
+  --field-foreground: var(--color-ink);
+  --field-placeholder: var(--color-faint);
+  --field-border: var(--color-edge);
+  --field-border-width: 1px;
+  --field-radius: 0.6rem;
+}
 
 /* =====================================
    GLOBAL RESET
@@ -18,18 +144,45 @@ body {
   min-height: 100%;
   margin: 0;
   padding: 0;
-  background: #05080f;
+  background: var(--color-page);
+  color-scheme: light;
+}
+[data-theme="dark"],
+[data-theme="dark"] body {
   color-scheme: dark;
 }
 
 html {
-  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 84px;
 }
 
 body {
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: clip;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-sign);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-paint);
+  color: var(--color-ink);
+}
+
+/* iOS zooms into fields with text under 16px */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
 }
 
 /* =====================================
@@ -39,79 +192,39 @@ body {
 .site-shell {
   display: flex;
   flex-direction: column;
-
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-
-  margin: 0;
-  padding: 0;
 }
 
-/* Navbar always keeps its natural height */
 .site-shell > .rn-header {
   flex: 0 0 auto;
   width: 100%;
 }
 
-/* Main content takes the available space */
 .site-shell > .site-content {
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-
   width: 100%;
   min-width: 0;
-  min-height: 0;
-
-  margin: 0;
-  padding: 0;
 }
 
-/* =====================================
-   PAGE HEIGHT FIX
-===================================== */
-
-/*
-  Individual pages previously used:
-  min-h-screen
-  min-h-[calc(100vh-64px)]
-
-  Override those minimum heights.
-  The global shell now manages page height.
-*/
-
+/* The shell manages page height, so pages don't set their own minimum. */
 .site-content > main {
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-
   width: 100%;
   min-width: 0;
-
   min-height: 0 !important;
-
   margin: 0;
 }
-
-/* =====================================
-   FOOTER
-===================================== */
 
 .site-shell > .rn-footer {
-  display: block;
   flex: 0 0 auto;
-
   width: 100%;
-  height: auto;
-  min-height: 0;
-
-  margin: 0;
 }
-
-/* =====================================
-   RESPONSIVE SAFETY
-===================================== */
 
 img,
 video,
@@ -119,8 +232,337 @@ svg {
   max-width: 100%;
 }
 
+/* =====================================
+   SHARED PIECES
+===================================== */
+
+@layer components {
+  /* expanded lettering, like the badge on a boot lid */
+  .badge-type {
+    font-stretch: 118%;
+    font-weight: 720;
+    letter-spacing: -0.028em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 40px);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.35rem;
+    border-radius: 0.7rem;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.15;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.18s,
+      color 0.18s,
+      transform 0.18s var(--ease-road);
+  }
+  .btn:active {
+    transform: scale(0.975);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .btn-paint {
+    background: var(--color-paint);
+    color: var(--color-ink);
+  }
+  [data-theme="dark"] .btn-paint {
+    background: linear-gradient(135deg, #2875e3, #1a5cc2);
+  }
+  .btn-ink {
+    background: var(--color-press);
+    color: #fff;
+  }
+  .btn-line {
+    background: transparent;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-edge);
+  }
+  @media (hover: hover) {
+    .btn-paint:hover {
+      background: var(--color-paint-deep);
+    }
+    [data-theme="dark"] .btn-paint:hover {
+      background: linear-gradient(135deg, #2266cb, #154fa9);
+    }
+    .btn-ink:hover {
+      background: color-mix(in srgb, var(--color-press) 86%, #fff);
+    }
+    .btn-line:hover {
+      background: var(--color-well);
+    }
+  }
+
+  .link {
+    color: var(--color-sign);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  /* a dashed centre line */
+  .lane {
+    height: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      currentColor 0 34px,
+      transparent 34px 62px
+    );
+  }
+}
+
+/* =====================================
+   MOTION
+===================================== */
+
+@keyframes roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes lane-run {
+  to {
+    background-position-x: -62px;
+  }
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+/* theme change: the new colours spread out from the switch */
+.theme-shift::view-transition-old(root),
+.theme-shift::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-shift::view-transition-new(root) {
+  animation: headlight 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+/* a car's photo travels from its card to its page */
+::view-transition-group(.morph) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-road);
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+@keyframes headlight {
+  from {
+    clip-path: circle(0 at var(--tx) var(--ty));
+  }
+  to {
+    clip-path: circle(var(--tr) at var(--tx) var(--ty));
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.wheel-roll {
+  animation: roll 0.7s linear infinite;
+}
+.lane-run {
+  animation: lane-run 0.55s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =====================================
+   3D STAGE
+===================================== */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(var(--sky-a), var(--sky-b) 58%);
+}
+[data-theme="dark"] .stage {
+  --sky-a: var(--night-a) !important;
+  --sky-b: var(--night-b) !important;
+  --stage-road: var(--night-road) !important;
+}
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.stage-poster {
+  transition: opacity 0.25s;
+}
+.stage.is-live .stage-poster {
+  opacity: 0;
+}
+.stage.is-live .stage-canvas {
+  opacity: 1;
+}
+.stage-poster {
+  position: absolute;
+  inset: 58% 0 0;
+  background: var(--stage-road);
+}
+.stage-poster-car {
+  position: absolute;
+  left: var(--poster-x, 50%);
+  bottom: 62%;
+  width: min(var(--poster-w, 88%), 640px);
+  transform: translateX(-50%);
+  color: var(--stage-paint);
+  --glass: #14201f;
+}
+
+
+/* pop-up messages */
+.rn-toast {
+  padding: 14px 18px !important;
+  border-radius: 0.8rem !important;
+  border: 1px solid var(--color-line);
+  background: var(--color-night) !important;
+  color: #fff !important;
+  font-size: 1rem;
+}
+
+/* =====================================
+   CAR LISTINGS
+===================================== */
+
+.car-card {
+  display: block;
+  border-radius: 1rem;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}
+.car-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-plate);
+}
+.type-rail {
+  display: flex;
+  gap: 6px;
+  margin-inline: calc(clamp(16px, 4vw, 40px) * -1);
+  padding-inline: clamp(16px, 4vw, 40px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.type-rail a {
+  display: grid;
+  flex: 1 0 104px;
+  justify-items: center;
+  align-content: end;
+  gap: 4px;
+  min-height: 80px;
+  padding: 8px 10px 10px;
+  border-radius: 0.8rem;
+  background: var(--color-card);
+  color: var(--color-soft);
+  font-weight: 620;
+}
+.type-rail svg {
+  width: 78px;
+  color: var(--color-mute);
+  --glass: var(--color-card);
+  transition: transform 0.45s var(--ease-road);
+}
+.type-rail a:hover {
+  color: var(--color-ink);
+}
+.type-rail a:hover svg {
+  transform: translateX(5px);
+}
+.type-rail a[aria-current] {
+  background: var(--color-sign-fill);
+  color: #fff;
+}
+.type-rail a[aria-current] svg {
+  color: #fff;
+  --glass: var(--color-sign-fill);
+}
+
+/* HeroUI controls take the same shape and touch size as ours */
+.button:not(.btn, .button--icon-only) {
+  min-height: 48px;
+  border-radius: 0.7rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.number-field__group {
+  min-height: 48px;
+}
+
+/* car photos open like a garage door as they scroll into view */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .car-card .car-photo {
+      animation: garage linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes garage {
+  from {
+    clip-path: inset(62% 0 0 0 round 1rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1rem);
   }
 }

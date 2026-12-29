@@ -2,21 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Barlow } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 import { todayKey } from "@/lib/date";
 import Order from "@/components/Order";
 
-const barlow = Barlow({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 const buttonClass =
-  "inline-flex h-11 items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-blue-600 px-6 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:-translate-y-0.5 hover:shadow-blue-500/50";
+  "btn btn-paint";
 
 const usd = (n) =>
   `$${Number(n || 0).toLocaleString("en-US", {
@@ -126,7 +120,7 @@ export default function OrdersPage() {
         text="Orders from people renting your cars are private. Log in to view them."
       >
         <Link href="/login" className={`${buttonClass} mt-6`}>
-          Login
+          Log in
         </Link>
       </MessageCard>
     );
@@ -134,7 +128,7 @@ export default function OrdersPage() {
     content = (
       <MessageCard
         title="Couldn’t load your orders"
-        text="We can’t reach the server right now. Check that your backend is running, then refresh the page."
+        text="We can’t reach the server right now. Refresh the page to try again."
       />
     );
   } else if (result.orders.length === 0) {
@@ -186,38 +180,21 @@ export default function OrdersPage() {
       <Toaster
         position="top-center"
         containerStyle={{ top: "42%" }}
-        toastOptions={{
-          style: {
-            background: "#0a1424",
-            color: "#fff",
-            border: "1px solid rgba(255,255,255,0.1)",
-            padding: "16px 24px",
-            fontSize: "1rem",
-            borderRadius: "14px",
-            boxShadow: "0 20px 50px rgba(0,0,0,0.5)",
-          },
-        }}
+        toastOptions={{ className: "rn-toast" }}
       />
 
       <main
-        className={`${barlow.className} relative isolate min-h-[calc(100vh-64px)] overflow-hidden bg-[#060b14] px-4 py-10 text-white sm:px-6 sm:py-14`}
+        className={`relative isolate min-h-[calc(100vh-64px)] overflow-hidden bg-page px-4 py-10 text-ink sm:px-6 sm:py-14`}
       >
-        {/* soft background glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[420px] w-[720px] max-w-[140vw] -translate-x-1/2 rounded-full bg-blue-500/20 blur-[120px]"
-        />
 
         <div className="mx-auto w-full max-w-5xl">
           <header className="flex flex-col gap-4 transition-all duration-700 ease-out starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              <h1 className="badge-type text-4xl sm:text-5xl">
                 My{" "}
-                <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-                  Orders
-                </span>
+                Orders
               </h1>
-              <p className="mt-3 text-sm text-slate-400 sm:text-base">
+              <p className="mt-3 text-sm text-soft sm:text-base">
                 People renting your cars. The platform keeps 10% of each order.
               </p>
             </div>
@@ -227,7 +204,7 @@ export default function OrdersPage() {
                 href="/add-car"
                 className={`${buttonClass} w-full sm:w-auto`}
               >
-                + Add Car
+                List a car
               </Link>
             )}
           </header>
@@ -252,16 +229,16 @@ function StatTile({ label, value, accent = false }) {
     <div
       className={`min-w-0 rounded-2xl border px-3 py-3 sm:px-5 sm:py-4 ${
         accent
-          ? "border-emerald-400/30 bg-emerald-500/10"
-          : "border-white/10 bg-white/[0.04]"
+          ? "border-go/30 bg-go-soft"
+          : "border-line bg-card"
       }`}
     >
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 sm:text-xs">
+      <p className="text-xs font-semibold text-soft sm:text-xs">
         {label}
       </p>
       <p
         className={`mt-1 truncate text-lg font-bold sm:text-2xl ${
-          accent ? "text-emerald-400" : "text-white"
+          accent ? "text-go" : "text-ink"
         }`}
       >
         {value}
@@ -276,17 +253,17 @@ function OrderSkeleton() {
       {Array.from({ length: 2 }).map((_, i) => (
         <div
           key={i}
-          className="animate-pulse overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]"
+          className="animate-pulse overflow-hidden rounded-2xl border border-line bg-card"
         >
           <div className="flex items-center gap-4 p-5">
-            <div className="h-20 w-32 rounded-xl bg-white/5" />
+            <div className="h-20 w-32 rounded-xl bg-well" />
             <div className="flex-1 space-y-3">
-              <div className="h-5 w-1/2 rounded bg-white/10" />
-              <div className="h-4 w-1/3 rounded bg-white/5" />
+              <div className="h-5 w-1/2 rounded bg-ink/10" />
+              <div className="h-4 w-1/3 rounded bg-well" />
             </div>
           </div>
-          <div className="mx-5 mb-5 h-24 rounded-xl bg-white/5" />
-          <div className="h-20 bg-white/[0.03]" />
+          <div className="mx-5 mb-5 h-24 rounded-xl bg-well" />
+          <div className="h-20 bg-card" />
         </div>
       ))}
     </div>
@@ -295,9 +272,9 @@ function OrderSkeleton() {
 
 function MessageCard({ title, text, children }) {
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-12 text-center transition-all duration-500 ease-out starting:translate-y-3 starting:opacity-0">
+    <div className="mx-auto max-w-md rounded-2xl border border-line bg-card px-6 py-12 text-center transition-all duration-500 ease-out starting:translate-y-3 starting:opacity-0">
       <h2 className="text-xl font-semibold">{title}</h2>
-      <p className="mt-2 text-sm text-slate-400">{text}</p>
+      <p className="mt-2 text-sm text-soft">{text}</p>
       {children}
     </div>
   );
@@ -305,10 +282,10 @@ function MessageCard({ title, text, children }) {
 
 function EmptyOrders() {
   return (
-    <div className="mx-auto max-w-xl rounded-3xl border border-white/10 bg-white/[0.03] px-6 py-12 text-center shadow-2xl shadow-black/40 transition-all duration-500 ease-out starting:translate-y-3 starting:opacity-0">
+    <div className="mx-auto max-w-xl rounded-2xl border border-line bg-card px-6 py-12 text-center transition-all duration-500 ease-out starting:translate-y-3 starting:opacity-0">
       <div className="relative mx-auto mb-6 grid h-24 w-24 place-items-center">
-        <span className="absolute inset-0 animate-ping rounded-full bg-blue-500/10 motion-reduce:animate-none" />
-        <span className="relative grid h-20 w-20 place-items-center rounded-full border border-blue-400/30 bg-blue-500/10 text-blue-300">
+        <span className="absolute inset-0 animate-ping rounded-full bg-go-soft motion-reduce:animate-none" />
+        <span className="relative grid h-20 w-20 place-items-center rounded-full border border-go/35 bg-go-soft text-go">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -326,7 +303,7 @@ function EmptyOrders() {
       </div>
 
       <h2 className="text-2xl font-bold">No orders yet</h2>
-      <p className="mx-auto mt-2 max-w-sm text-sm text-slate-400 sm:text-base">
+      <p className="mx-auto mt-2 max-w-sm text-sm text-soft sm:text-base">
         When someone books one of your cars, the order shows up here.
       </p>
       <Link href="/add-car" className={`${buttonClass} mt-6`}>

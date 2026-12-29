@@ -4,7 +4,7 @@ import { useState } from "react";
 import { EMAIL, WA_NUMBER } from "./info";
 
 const fieldClass =
-  "w-full rounded-xl border border-white/10 bg-[#0e1b30] px-4 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-400/30";
+  "w-full rounded-xl border border-line bg-field px-4 text-sm text-ink placeholder:text-faint outline-none transition focus:border-sign focus:ring-2 focus:ring-sign/25";
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: "", subject: "", message: "" });
@@ -66,7 +66,7 @@ export default function ContactForm() {
     <form onSubmit={sendEmail} noValidate className="grid gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-slate-200">
+          <span className="mb-1.5 block text-sm font-medium text-ink">
             Your name
           </span>
           <input
@@ -75,12 +75,12 @@ export default function ContactForm() {
             onChange={set("name")}
             placeholder="John Doe"
             autoComplete="name"
-            className={`${fieldClass} h-11`}
+            className={`${fieldClass} h-12`}
           />
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-slate-200">
+          <span className="mb-1.5 block text-sm font-medium text-ink">
             Subject
           </span>
           <input
@@ -88,13 +88,13 @@ export default function ContactForm() {
             value={form.subject}
             onChange={set("subject")}
             placeholder="Booking help"
-            className={`${fieldClass} h-11`}
+            className={`${fieldClass} h-12`}
           />
         </label>
       </div>
 
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-slate-200">
+        <span className="mb-1.5 block text-sm font-medium text-ink">
           Message
         </span>
         <textarea
@@ -108,7 +108,7 @@ export default function ContactForm() {
       </label>
 
       {error && (
-        <p role="alert" className="text-sm text-red-400">
+        <p role="alert" className="text-sm text-brake">
           {error}
         </p>
       )}
@@ -116,7 +116,7 @@ export default function ContactForm() {
       <div className="flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
-          className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 px-6 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:-translate-y-0.5 hover:shadow-blue-500/50 active:scale-[0.98]"
+          className="btn btn-paint sm:flex-1"
         >
           Send by email
         </button>
@@ -124,18 +124,18 @@ export default function ContactForm() {
         <button
           type="button"
           onClick={sendWhatsApp}
-          className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 px-6 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:shadow-emerald-500/45 active:scale-[0.98]"
+          className="btn bg-sign-fill text-white hover:brightness-110 sm:flex-1"
         >
           Send on WhatsApp
         </button>
       </div>
 
-      <p className="text-xs text-slate-500">
+      <p className="text-sm text-soft">
         No email app on this device?{" "}
         <button
           type="button"
           onClick={openGmail}
-          className="font-semibold text-blue-400 underline-offset-2 hover:underline"
+          className="link cursor-pointer"
         >
           Open in Gmail instead
         </button>

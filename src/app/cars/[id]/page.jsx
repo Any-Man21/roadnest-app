@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import CarPeek from "@/components/CarPeek";
 import CarDetailView from "@/components/CarDetailView";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
@@ -87,42 +88,26 @@ async function CarContent({ params }) {
 
   if (!car) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#05080f] p-10 text-center text-white">
-        <div>
-          <h1 className="mb-2 text-2xl font-bold">Car not found</h1>
-          <p className="text-slate-400">
-            This car may have been removed, or the server is unreachable.
+      <main>
+        <div className="wrap py-20 text-center">
+          <h1 className="badge-type text-4xl sm:text-5xl">Car not found</h1>
+          <p className="mt-3 text-lg text-soft">
+            It may have been removed, or we can’t reach the server right now.
           </p>
-          <Link
-            href="/cars"
-            className="mt-4 inline-block text-blue-400 underline"
-          >
-            Back to cars
+          <Link href="/cars" className="btn btn-paint mt-7">
+            See all cars
           </Link>
         </div>
-      </div>
+      </main>
     );
   }
 
   return <CarDetailView car={car} />;
 }
 
-function Loading() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-[#05080f] text-white">
-      <div className="flex flex-col items-center gap-4">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
-        <p className="animate-pulse text-slate-400">
-          Loading your luxury ride…
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export default function CarsDetailsPage({ params }) {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<CarPeek />}>
       <CarContent params={params} />
     </Suspense>
   );

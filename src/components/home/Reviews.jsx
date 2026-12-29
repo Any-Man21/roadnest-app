@@ -1,93 +1,23 @@
-import { barlow } from "./fonts";
-import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
+"use client";
+
+import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
 // Placeholder reviews. Replace with real ones.
 const REVIEWS = [
-  {
-    name: "Nabila Rahman",
-    car: "Toyota Corolla",
-    city: "Dhaka",
-    rating: 5,
-    text: "Booked in two minutes and the car arrived right on time. Clean, comfortable and exactly as described.",
-  },
-  {
-    name: "Tanvir Ahmed",
-    car: "BMW X5",
-    city: "Chattogram",
-    rating: 5,
-    text: "The price I saw was the price I paid. No surprises, and the owner was super easy to deal with.",
-  },
-  {
-    name: "Sadia Islam",
-    car: "Honda Civic",
-    city: "Dhaka",
-    rating: 5,
-    text: "Perfect for a weekend trip. The delivery confirmation made the handover feel safe and simple.",
-  },
-  {
-    name: "Imran Hossain",
-    car: "Mercedes C-Class",
-    city: "Sylhet",
-    rating: 4,
-    text: "Great car and smooth booking. I would love even more pickup spots, but I will rent again.",
-  },
-  {
-    name: "Farhana Akter",
-    car: "Toyota Noah",
-    city: "Dhaka",
-    rating: 5,
-    text: "Rented a van for a family event. Spacious, spotless and the support team answered in minutes.",
-  },
-  {
-    name: "Rafiq Chowdhury",
-    car: "Tesla Model 3",
-    city: "Rajshahi",
-    rating: 5,
-    text: "Honestly the smoothest rental I have had. I now list my own car here too and it earns every week.",
-  },
+  { name: "Nabila Rahman", car: "Toyota Corolla", city: "Dhaka", rating: 5, text: "Booked in two minutes and the car arrived right on time. Clean, comfortable and exactly as described." },
+  { name: "Tanvir Ahmed", car: "BMW X5", city: "Chattogram", rating: 5, text: "The price I saw was the price I paid. No surprises, and the owner was super easy to deal with." },
+  { name: "Sadia Islam", car: "Honda Civic", city: "Dhaka", rating: 5, text: "Perfect for a weekend trip. The delivery confirmation made the handover feel safe and simple." },
+  { name: "Imran Hossain", car: "Mercedes C-Class", city: "Sylhet", rating: 4, text: "Great car and smooth booking. I would love even more pickup spots, but I will rent again." },
+  { name: "Farhana Akter", car: "Toyota Noah", city: "Dhaka", rating: 5, text: "Rented a van for a family event. Spacious, spotless and the support team answered in minutes." },
+  { name: "Rafiq Chowdhury", car: "Tesla Model 3", city: "Rajshahi", rating: 5, text: "Honestly the smoothest rental I have had. I now list my own car here too and it earns every week." },
 ];
 
-const BARS = [
-  { stars: 5, pct: 88 },
-  { stars: 4, pct: 9 },
-  { stars: 3, pct: 2 },
-  { stars: 2, pct: 1 },
-  { stars: 1, pct: 0 },
-];
-
-const GRADIENTS = [
-  "from-sky-400 to-blue-600",
-  "from-violet-400 to-indigo-600",
-  "from-emerald-400 to-teal-600",
-  "from-amber-400 to-orange-600",
-  "from-pink-400 to-rose-600",
-  "from-cyan-400 to-blue-600",
-];
-
-const CSS = `
-.rv-wrap{overflow:hidden}
-.rv-track{display:flex;width:max-content;animation:rv-scroll 50s linear infinite}
-.rv-wrap:hover .rv-track{animation-play-state:paused}
-.rv-set{display:flex;gap:16px;padding-right:16px}
-@keyframes rv-scroll{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.rv-wrap{overflow-x:auto}.rv-track{animation:none}}
-`;
-
-function Stars({ count, size = "size-4" }) {
+function Stars({ count }) {
   return (
-    <span
-      className="inline-flex gap-0.5 text-amber-400"
-      aria-label={`${count} out of 5 stars`}
-    >
+    <span className="inline-flex gap-1" role="img" aria-label={`${count} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((n) => (
-        <svg
-          key={n}
-          viewBox="0 0 24 24"
-          className={`${size} ${n <= count ? "" : "text-slate-600"}`}
-          fill="currentColor"
-          aria-hidden="true"
-        >
+        <svg key={n} viewBox="0 0 24 24" className={`size-6 ${n <= count ? "text-star" : "text-ink/15"}`} fill="currentColor" aria-hidden="true">
           <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.9L12 3.5z" />
         </svg>
       ))}
@@ -95,117 +25,70 @@ function Stars({ count, size = "size-4" }) {
   );
 }
 
-function ReviewCard({ review, index }) {
-  const initials = review.name
-    .split(" ")
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("");
-
-  return (
-    <figure className="flex w-[300px] shrink-0 flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:w-[340px]">
-      <Stars count={review.rating} />
-
-      <blockquote className="mt-4 flex-1 text-sm leading-7 text-slate-300">
-        “{review.text}”
-      </blockquote>
-
-      <figcaption className="mt-5 flex items-center gap-3">
-        <span
-          className={`grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-br ${GRADIENTS[index % GRADIENTS.length]} text-sm font-bold text-white`}
-          aria-hidden="true"
-        >
-          {initials}
-        </span>
-        <span className="min-w-0">
-          <span className="block truncate text-sm font-semibold">
-            {review.name}
-          </span>
-          <span className="block truncate text-xs text-slate-400">
-            {review.car} · {review.city}
-          </span>
-        </span>
-      </figcaption>
-    </figure>
-  );
-}
-
 export default function Reviews() {
+  const [at, setAt] = useState(0);
+  const tabs = useRef([]);
+  const r = REVIEWS[at];
+
+  const onKey = (e) => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = (at + step + REVIEWS.length) % REVIEWS.length;
+    setAt(next);
+    tabs.current[next]?.focus();
+  };
+
   return (
-    <section
-      className={`${barlow.className} relative isolate overflow-hidden bg-[#060b14] py-16 text-white sm:py-24`}
-    >
-      <style>{CSS}</style>
+    <section className="bg-card py-16 sm:py-24">
+      <div className="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_300px]">
+        <h2 className="badge-type text-4xl sm:text-5xl lg:col-span-2">
+          What renters say
+        </h2>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-1/4 -z-10 h-80 w-80 rounded-full bg-blue-500/10 blur-[110px]"
-      />
+        <div
+          id="review-panel"
+          role="tabpanel"
+          aria-labelledby={`review-${at}`}
+          className="review-panel"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.figure
+              key={at}
+              initial={{ opacity: 0, x: 26 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -18 }}
+              transition={{ duration: 0.24, ease: [0.2, 0.75, 0.2, 1] }}
+            >
+              <Stars count={r.rating} />
+              <blockquote className="mt-5 max-w-[24em] text-[clamp(1.5rem,3.3vw,2.5rem)] font-semibold leading-[1.22] tracking-[-0.015em]">
+                “{r.text}”
+              </blockquote>
+              <figcaption className="mt-6 text-lg text-soft">
+                <b className="text-ink">{r.name}</b>, who rented a {r.car} in {r.city}
+              </figcaption>
+            </motion.figure>
+          </AnimatePresence>
+        </div>
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_auto]">
-        <Reveal>
-          <SectionHeading
-            eyebrow="REVIEWS"
-            title="Loved by renters,"
-            accent="trusted by owners"
-            text="Real trips, real people. Here is what our community says after the keys are back."
-          />
-        </Reveal>
-
-        <Reveal delay={120}>
-          <div className="w-full rounded-3xl border border-white/10 bg-white/[0.04] p-6 lg:w-[340px]">
-            <div className="flex items-end gap-4">
-              <p className="text-5xl font-extrabold leading-none">4.9</p>
-              <div className="pb-1">
-                <Stars count={5} size="size-5" />
-                <p className="mt-1 text-xs text-slate-400">
-                  out of 5 · renter rating
-                </p>
-              </div>
-            </div>
-
-            <ul className="mt-5 space-y-2">
-              {BARS.map((b) => (
-                <li
-                  key={b.stars}
-                  className="flex items-center gap-3 text-xs text-slate-400"
-                >
-                  <span className="w-6 shrink-0">{b.stars}★</span>
-                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
-                    <span
-                      className="block h-full rounded-full bg-gradient-to-r from-sky-400 to-blue-500"
-                      style={{ width: `${b.pct}%` }}
-                    />
-                  </span>
-                  <span className="w-8 shrink-0 text-right">{b.pct}%</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-      </div>
-
-      {/* auto-scrolling reviews (pauses on hover) */}
-      <div
-        className="rv-wrap mt-12"
-        style={{
-          maskImage:
-            "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)",
-          WebkitMaskImage:
-            "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)",
-        }}
-      >
-        <div className="rv-track">
-          <div className="rv-set">
-            {REVIEWS.map((r, i) => (
-              <ReviewCard key={r.name} review={r} index={i} />
-            ))}
-          </div>
-          <div className="rv-set" aria-hidden="true">
-            {REVIEWS.map((r, i) => (
-              <ReviewCard key={r.name} review={r} index={i} />
-            ))}
-          </div>
+        <div role="tablist" aria-label="Choose a review" className="review-tabs" onKeyDown={onKey}>
+          {REVIEWS.map((x, i) => (
+            <button
+              key={x.name}
+              ref={(el) => {
+                tabs.current[i] = el;
+              }}
+              id={`review-${i}`}
+              type="button"
+              role="tab"
+              aria-selected={i === at}
+              aria-controls="review-panel"
+              tabIndex={i === at ? 0 : -1}
+              onClick={() => setAt(i)}
+            >
+              {x.name}
+            </button>
+          ))}
         </div>
       </div>
     </section>

@@ -14,13 +14,7 @@ import {
   TextField,
   Input,
 } from "@heroui/react";
-import { Barlow } from "next/font/google";
 import { authClient } from "@/lib/auth-client";
-
-const barlow = Barlow({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -109,7 +103,7 @@ export default function AddCarPage() {
         type: "error",
         text:
           err instanceof TypeError
-            ? "Can’t reach the server. Check that your backend is running."
+            ? "Can’t reach the server. Check your connection and try again."
             : err.message,
       });
     } finally {
@@ -119,27 +113,22 @@ export default function AddCarPage() {
 
   return (
     <main
-      className={`${barlow.className} relative isolate min-h-[calc(100vh-64px)] overflow-hidden bg-[#060b14] px-4 py-10 text-white sm:px-6 sm:py-14`}
+      className={`relative isolate min-h-[calc(100vh-64px)] overflow-hidden bg-page px-4 py-10 text-ink sm:px-6 sm:py-14`}
     >
-      {/* soft background glow */}
-      <div
-        aria-hidden="true"
-        className="ac-glow pointer-events-none absolute -top-40 left-1/2 -z-10 h-[420px] w-[720px] max-w-[140vw] -translate-x-1/2 rounded-full bg-blue-500/20 blur-[120px]"
-      />
 
       <div className="mx-auto w-full max-w-3xl">
         <Rise i={0}>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Add a New Car
+          <h1 className="badge-type text-4xl sm:text-5xl">
+            List your car
           </h1>
-          <p className="mt-2 text-sm text-slate-400 sm:text-base">
-            List your car and reach more renters.
+          <p className="mt-2 text-sm text-soft sm:text-base">
+            Fill this in and renters can find it straight away. You keep 90% of every order.
           </p>
         </Rise>
 
         <Rise
           i={1}
-          className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5 shadow-2xl shadow-black/40 backdrop-blur sm:p-8"
+          className="mt-8 rounded-2xl border border-line bg-card p-5 sm:p-8"
         >
           <Form
             ref={formRef}
@@ -281,8 +270,8 @@ export default function AddCarPage() {
                 role={notice.type === "error" ? "alert" : "status"}
                 className={`ac-pop rounded-xl border px-4 py-3 text-sm md:col-span-2 ${
                   notice.type === "success"
-                    ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"
-                    : "border-red-400/30 bg-red-400/10 text-red-200"
+                    ? "border-go/30 bg-go-soft text-go"
+                    : "border-brake/35 bg-brake-soft text-brake"
                 }`}
               >
                 {notice.text}
@@ -303,7 +292,7 @@ export default function AddCarPage() {
                 {({ isPending }) => (
                   <>
                     {isPending && <Spinner size="sm" color="current" />}
-                    {isPending ? "Adding…" : "Add Car"}
+                    {isPending ? "Adding…" : "List this car"}
                   </>
                 )}
               </Button>

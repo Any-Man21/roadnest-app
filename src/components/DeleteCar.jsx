@@ -50,7 +50,7 @@ export function DeleteCar({ car, onDeleted }) {
 
   return (
     <AlertDialog>
-      <Button variant="outline" className="text-red-300">
+      <Button variant="outline" className="text-brake">
         Delete
       </Button>
       <AlertDialog.Backdrop>

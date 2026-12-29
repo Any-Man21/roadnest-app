@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import CarPhoto from "@/components/CarPhoto";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 import {
@@ -31,45 +32,45 @@ async function authHeaders() {
 const STATE = {
   upcoming: {
     label: "Upcoming",
-    dot: "bg-sky-400",
-    text: "text-sky-300",
-    border: "border-sky-400/25",
+    dot: "bg-info",
+    text: "text-info",
+    border: "border-info/30",
     pulse: false,
   },
   ongoing: {
     label: "Ongoing",
-    dot: "bg-emerald-400",
-    text: "text-emerald-300",
-    border: "border-emerald-400/35",
+    dot: "bg-go",
+    text: "text-go",
+    border: "border-go/30",
     pulse: true,
   },
   completed: {
     label: "Ride completed",
-    dot: "bg-violet-400",
-    text: "text-violet-300",
-    border: "border-violet-400/25",
+    dot: "bg-done",
+    text: "text-done",
+    border: "border-done/30",
     pulse: false,
   },
   cancelled: {
     label: "Ride canceled by owner",
-    dot: "bg-red-400",
-    text: "text-red-300",
-    border: "border-red-400/30",
+    dot: "bg-brake",
+    text: "text-brake",
+    border: "border-brake/35",
     pulse: false,
   },
   removed: {
     label: "Car removed from service",
-    dot: "bg-amber-400",
-    text: "text-amber-300",
-    border: "border-amber-400/30",
+    dot: "bg-amber-ink",
+    text: "text-amber-ink",
+    border: "border-amber-ink/25",
     pulse: false,
   },
 };
 
 const TONE = {
-  ok: "bg-emerald-500/[0.06] text-emerald-300",
-  info: "bg-sky-500/[0.05] text-sky-200",
-  muted: "text-slate-400",
+  ok: "bg-go-soft text-go",
+  info: "bg-info-soft text-info",
+  muted: "text-soft",
 };
 
 function getState(booking, today) {
@@ -137,20 +138,20 @@ function DateBlock({ label, dateKey, right = false }) {
   const d = parseKey(dateKey);
   return (
     <div className={`shrink-0 ${right ? "text-right" : ""}`}>
-      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+      <p className="text-xs font-semibold text-faint">
         {label}
       </p>
       <p
         className={`mt-1 flex items-baseline gap-1.5 ${right ? "justify-end" : ""}`}
       >
-        <span className="text-3xl font-bold leading-none text-white sm:text-4xl">
+        <span className="text-3xl font-bold leading-none text-ink sm:text-4xl">
           {d.getDate()}
         </span>
-        <span className="text-sm font-semibold uppercase text-blue-300">
+        <span className="text-sm font-semibold text-sign">
           {d.toLocaleDateString("en-US", { month: "short" })}
         </span>
       </p>
-      <p className="mt-1 text-xs text-slate-400">
+      <p className="mt-1 text-xs text-soft">
         {d.toLocaleDateString("en-US", { weekday: "short", year: "numeric" })}
       </p>
     </div>
@@ -203,7 +204,6 @@ export default function Booked({
     rating = 0,
   } = booking;
 
-  const [imgFailed, setImgFailed] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [confirming, setConfirming] = useState(false);
   const [askReceived, setAskReceived] = useState(false);
@@ -310,7 +310,7 @@ export default function Booked({
     } catch (err) {
       toast.error(
         err instanceof TypeError
-          ? "Can’t reach the server. Check that your backend is running."
+          ? "Can’t reach the server. Check your connection and try again."
           : err.message,
       );
       setConfirming(false);
@@ -339,7 +339,7 @@ export default function Booked({
     } catch (err) {
       toast.error(
         err instanceof TypeError
-          ? "Can’t reach the server. Check that your backend is running."
+          ? "Can’t reach the server. Check your connection and try again."
           : err.message,
       );
     } finally {
@@ -371,7 +371,7 @@ export default function Booked({
     } catch (err) {
       toast.error(
         err instanceof TypeError
-          ? "Can’t reach the server. Check that your backend is running."
+          ? "Can’t reach the server. Check your connection and try again."
           : err.message,
       );
       setAskReceived(false);
@@ -402,7 +402,7 @@ export default function Booked({
     } catch (err) {
       toast.error(
         err instanceof TypeError
-          ? "Can’t reach the server. Check that your backend is running."
+          ? "Can’t reach the server. Check your connection and try again."
           : err.message,
       );
     } finally {
@@ -418,47 +418,18 @@ export default function Booked({
       className="transition-all duration-500 ease-out starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none"
     >
       <article
-        className={`relative overflow-hidden rounded-3xl border bg-gradient-to-br from-[#0e1b30] to-[#08111f] shadow-xl shadow-black/30 ${st.border}`}
+        className={`relative overflow-hidden rounded-2xl border bg-card ${st.border}`}
       >
         <div className="flex flex-col md:flex-row">
           {/* Photo */}
           <CarLink
             {...carLinkProps}
-            className="group relative block aspect-[16/8] w-full shrink-0 overflow-hidden bg-[#0a1424] md:aspect-auto md:w-56 lg:w-64"
+            className="group relative block aspect-[16/8] w-full shrink-0 overflow-hidden bg-plate md:aspect-auto md:w-56 lg:w-64"
           >
-            {carImage && !imgFailed ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={carImage}
-                alt={carName}
-                loading="lazy"
-                onError={() => setImgFailed(true)}
-                className={`absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105 ${
-                  done || dead ? "grayscale-[70%]" : ""
-                }`}
-              />
-            ) : (
-              <div className="absolute inset-0 grid place-items-center text-slate-600">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-12 w-12"
-                  aria-hidden="true"
-                >
-                  <path d="M5 16l1.6-5.2A2 2 0 0 1 8.5 9.4h7a2 2 0 0 1 1.9 1.4L19 16" />
-                  <path d="M3 16h18v3a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
-                </svg>
-              </div>
-            )}
-
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08111f]/90 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#08111f]/60" />
+            <CarPhoto src={carImage} alt={carName} type={carType} sizes="(max-width: 768px) 100vw, 256px" className={done || dead ? "grayscale-[70%]" : ""} />
 
             <span
-              className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-xs font-medium backdrop-blur ${st.text}`}
+              className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-2.5 py-1 text-xs font-medium ${st.text}`}
             >
               <span
                 className={`h-1.5 w-1.5 rounded-full ${st.dot} ${st.pulse ? "animate-pulse" : ""}`}
@@ -472,14 +443,14 @@ export default function Booked({
             <div className="min-w-0">
               <CarLink
                 {...(removed ? {} : { href: `/cars/${carId}` })}
-                className={`block truncate text-xl font-bold text-white ${
-                  removed ? "" : "transition-colors hover:text-blue-300"
+                className={`block truncate text-xl font-bold text-ink ${
+                  removed ? "" : "transition-colors hover:text-sign"
                 }`}
               >
                 {carName}
               </CarLink>
-              <p className="mt-0.5 truncate text-sm text-slate-400">
-                {[carType, carLocation].filter(Boolean).join(" · ")}
+              <p className="mt-0.5 truncate text-sm text-soft">
+                {[carType, carLocation].filter(Boolean).join(", ")}
               </p>
               <p className={`mt-1 text-xs font-medium ${st.text}`}>
                 {cancelledByOwner
@@ -497,31 +468,31 @@ export default function Booked({
                 className="flex min-w-0 flex-1 items-center gap-2"
                 aria-hidden="true"
               >
-                <span className="h-px flex-1 border-t border-dashed border-white/20" />
-                <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-300">
+                <span className="h-px flex-1 border-t border-dashed border-edge" />
+                <span className="shrink-0 rounded-full border border-line bg-well px-2.5 py-1 text-xs font-medium text-soft">
                   {count} {count === 1 ? "day" : "days"}
                 </span>
-                <span className="h-px flex-1 border-t border-dashed border-white/20" />
+                <span className="h-px flex-1 border-t border-dashed border-edge" />
               </div>
 
               <DateBlock label="Drop-off" dateKey={endDate} right />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
-              <span className="rounded-lg bg-white/5 px-2.5 py-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-soft">
+              <span className="rounded-lg bg-well px-2.5 py-1">
                 {driverNeeded === "Yes" ? "Driver included" : "Self-drive"}
               </span>
               {!dead && received ? (
-                <span className="rounded-lg bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-300">
+                <span className="rounded-lg bg-go-soft px-2.5 py-1 font-medium text-go">
                   Safely delivered
                 </span>
               ) : !dead && delivered ? (
-                <span className="rounded-lg bg-sky-500/10 px-2.5 py-1 font-medium text-sky-300">
+                <span className="rounded-lg bg-info-soft px-2.5 py-1 font-medium text-info">
                   Delivered
                 </span>
               ) : null}
               {specialNote && (
-                <span className="max-w-full truncate rounded-lg bg-white/5 px-2.5 py-1 italic text-slate-400">
+                <span className="max-w-full truncate rounded-lg bg-well px-2.5 py-1 italic text-soft">
                   “{specialNote}”
                 </span>
               )}
@@ -529,42 +500,42 @@ export default function Booked({
           </div>
 
           {/* Ticket stub */}
-          <div className="relative flex shrink-0 flex-row items-center justify-between gap-4 border-t border-dashed border-white/20 bg-white/[0.03] px-5 py-4 md:w-52 md:flex-col md:items-stretch md:justify-center md:gap-5 md:border-l md:border-t-0">
+          <div className="relative flex shrink-0 flex-row items-center justify-between gap-4 border-t border-dashed border-edge bg-card px-5 py-4 md:w-52 md:flex-col md:items-stretch md:justify-center md:gap-5 md:border-l md:border-t-0">
             {/* ticket notches */}
             <span
               aria-hidden="true"
-              className="absolute -left-3 -top-3 h-6 w-6 rounded-full border border-white/10 bg-[#060b14]"
+              className="absolute -left-3 -top-3 h-6 w-6 rounded-full border border-line bg-page"
             />
             <span
               aria-hidden="true"
-              className="absolute -right-3 -top-3 h-6 w-6 rounded-full border border-white/10 bg-[#060b14] md:-bottom-3 md:-left-3 md:right-auto md:top-auto"
+              className="absolute -right-3 -top-3 h-6 w-6 rounded-full border border-line bg-page md:-bottom-3 md:-left-3 md:right-auto md:top-auto"
             />
 
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+              <p className="text-xs font-semibold text-faint">
                 Total
               </p>
               <p
                 className={`text-3xl font-bold ${
-                  dead ? "text-slate-500 line-through" : "text-blue-400"
+                  dead ? "text-faint line-through" : "text-ink"
                 }`}
               >
                 ${Number(totalPrice || 0).toLocaleString("en-US")}
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-soft">
                 ${pricePerDay}/day × {count} {count === 1 ? "day" : "days"}
               </p>
             </div>
 
             <div className="text-right md:text-left">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+              <p className="text-xs font-semibold text-faint">
                 Booking ID
               </p>
-              <p className="font-mono text-sm text-white">
+              <p className="tabular-nums text-sm text-ink">
                 #{String(_id).slice(-6).toUpperCase()}
               </p>
               {bookedOn && (
-                <p className="mt-1 text-xs text-slate-500">Booked {bookedOn}</p>
+                <p className="mt-1 text-xs text-faint">Booked {bookedOn}</p>
               )}
             </div>
           </div>
@@ -573,10 +544,10 @@ export default function Booked({
         {/* Delivery row: owner delivered -> renter confirms "Received?" */}
         {deliveryRow &&
           (deliveryRow.tone === "ask" ? (
-            <div className="flex flex-col gap-3 border-t border-dashed border-white/20 bg-sky-500/[0.06] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-t border-dashed border-edge bg-info-soft px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               {askReceived ? (
                 <>
-                  <p className="text-sm text-slate-200">
+                  <p className="text-sm text-ink">
                     Did you receive the car?
                   </p>
                   <div className="flex gap-2">
@@ -584,7 +555,7 @@ export default function Booked({
                       type="button"
                       disabled={busy}
                       onClick={() => setAskReceived(false)}
-                      className="h-10 flex-1 rounded-lg border border-white/10 bg-white/5 px-4 text-sm font-semibold text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
+                      className="h-11 flex-1 rounded-lg border border-line bg-well px-4 text-sm font-semibold text-ink transition hover:bg-ink/10 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
                     >
                       Not yet
                     </button>
@@ -592,7 +563,7 @@ export default function Booked({
                       type="button"
                       disabled={busy}
                       onClick={handleReceived}
-                      className="h-10 flex-1 rounded-lg bg-emerald-600 px-4 text-sm font-semibold text-white transition hover:bg-emerald-500 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
+                      className="h-11 flex-1 rounded-lg bg-sign-fill px-4 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
                     >
                       {busy ? "Saving…" : "Yes, received"}
                     </button>
@@ -600,13 +571,13 @@ export default function Booked({
                 </>
               ) : (
                 <>
-                  <p className="text-sm text-slate-300">
+                  <p className="text-sm text-soft">
                     The owner says your car was delivered.
                   </p>
                   <button
                     type="button"
                     onClick={() => setAskReceived(true)}
-                    className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-gradient-to-br from-blue-400 to-blue-600 px-5 text-sm font-semibold text-white shadow-md shadow-blue-500/25 transition hover:brightness-110 active:scale-[0.97] sm:w-auto"
+                    className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-paint px-5 text-sm font-semibold text-ink transition hover:bg-paint-deep active:scale-[0.97] sm:w-auto"
                   >
                     Received?
                   </button>
@@ -615,7 +586,7 @@ export default function Booked({
             </div>
           ) : (
             <div
-              className={`flex items-center gap-2 border-t border-dashed border-white/20 px-5 py-3 text-xs ${TONE[deliveryRow.tone]}`}
+              className={`flex items-center gap-2 border-t border-dashed border-edge px-5 py-3 text-xs ${TONE[deliveryRow.tone]}`}
             >
               {deliveryRow.tone === "ok" && (
                 <CheckIcon className="h-4 w-4 shrink-0" />
@@ -627,27 +598,27 @@ export default function Booked({
         {/* Footer: cancelled / removed notice, rating after the ride, or cancel during the first 24 hours */}
         {dead ? (
           <div
-            className={`flex flex-col gap-3 border-t border-dashed border-white/20 px-5 py-4 sm:flex-row sm:items-center sm:justify-between ${
-              cancelledByOwner ? "bg-red-500/[0.06]" : "bg-amber-500/[0.06]"
+            className={`flex flex-col gap-3 border-t border-dashed border-edge px-5 py-4 sm:flex-row sm:items-center sm:justify-between ${
+              cancelledByOwner ? "bg-brake-soft" : "bg-amber-soft"
             }`}
           >
             <div className="flex items-center gap-3">
               <span
                 className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border ${
                   cancelledByOwner
-                    ? "border-red-400/30 bg-red-500/10 text-red-300"
-                    : "border-amber-400/30 bg-amber-500/10 text-amber-300"
+                    ? "border-brake/35 bg-brake-soft text-brake"
+                    : "border-amber-ink/25 bg-amber-soft text-amber-ink"
                 }`}
               >
                 <AlertIcon />
               </span>
               <div>
-                <p className="text-sm font-semibold text-white">
+                <p className="text-sm font-semibold text-ink">
                   {cancelledByOwner
                     ? "Ride canceled by owner"
                     : "Car removed from service"}
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-soft">
                   {cancelledByOwner
                     ? "The owner cancelled this ride. You can book again from the cars page."
                     : "The owner removed this car from RoadNest, so this booking can’t go ahead."}
@@ -659,7 +630,7 @@ export default function Booked({
               {cancelledByOwner && (
                 <Link
                   href="/cars"
-                  className="inline-flex h-10 flex-1 items-center justify-center rounded-lg bg-gradient-to-br from-blue-400 to-blue-600 px-4 text-sm font-semibold text-white shadow-md shadow-blue-500/25 transition hover:brightness-110 active:scale-[0.97] sm:flex-none"
+                  className="inline-flex h-11 flex-1 items-center justify-center rounded-lg bg-paint px-4 text-sm font-semibold text-ink transition hover:bg-paint-deep active:scale-[0.97] sm:flex-none"
                 >
                   Browse cars
                 </Link>
@@ -668,23 +639,23 @@ export default function Booked({
                 type="button"
                 disabled={busy}
                 onClick={handleRemove}
-                className="h-10 flex-1 rounded-lg border border-white/10 bg-white/5 px-4 text-sm font-semibold text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
+                className="h-11 flex-1 rounded-lg border border-line bg-well px-4 text-sm font-semibold text-ink transition hover:bg-ink/10 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
               >
                 {busy ? "Removing…" : "Remove"}
               </button>
             </div>
           </div>
         ) : done ? (
-          <div className="flex flex-col gap-3 border-t border-dashed border-white/20 bg-violet-500/[0.05] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-t border-dashed border-edge bg-done-soft px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-violet-400/30 bg-violet-500/10 text-violet-300">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-done/30 bg-done-soft text-done">
                 <CheckIcon />
               </span>
               <div>
-                <p className="text-sm font-semibold text-white">
+                <p className="text-sm font-semibold text-ink">
                   Ride completed
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-soft">
                   {rating
                     ? `You rated this ride ${rating}/5`
                     : "How was your ride?"}
@@ -709,7 +680,7 @@ export default function Booked({
                   onMouseEnter={() => setHover(n)}
                   onClick={() => handleRate(n)}
                   className={`rounded p-0.5 transition hover:scale-110 disabled:cursor-not-allowed disabled:opacity-60 ${
-                    n <= shown ? "text-amber-400" : "text-slate-600"
+                    n <= shown ? "text-amber-ink" : "text-ink/25"
                   }`}
                 >
                   <Star filled={n <= shown} />
@@ -718,10 +689,10 @@ export default function Booked({
             </div>
           </div>
         ) : canCancel ? (
-          <div className="flex flex-col gap-3 border-t border-dashed border-white/20 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-t border-dashed border-edge px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             {confirming ? (
               <>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-soft">
                   Cancel this booking? The dates will be free for others.
                 </p>
                 <div className="flex gap-2">
@@ -729,7 +700,7 @@ export default function Booked({
                     type="button"
                     disabled={busy}
                     onClick={() => setConfirming(false)}
-                    className="h-10 flex-1 rounded-lg border border-white/10 bg-white/5 px-4 text-sm font-semibold text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
+                    className="h-11 flex-1 rounded-lg border border-line bg-well px-4 text-sm font-semibold text-ink transition hover:bg-ink/10 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
                   >
                     Keep booking
                   </button>
@@ -737,7 +708,7 @@ export default function Booked({
                     type="button"
                     disabled={busy}
                     onClick={handleCancel}
-                    className="h-10 flex-1 rounded-lg bg-red-600 px-4 text-sm font-semibold text-white transition hover:bg-red-500 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
+                    className="h-11 flex-1 rounded-lg bg-brake-fill px-4 text-sm font-semibold text-white transition hover:bg-brake-deep active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
                   >
                     {busy ? "Cancelling…" : "Yes, cancel"}
                   </button>
@@ -745,7 +716,7 @@ export default function Booked({
               </>
             ) : (
               <>
-                <p className="flex items-center gap-2 text-xs text-slate-400">
+                <p className="flex items-center gap-2 text-xs text-soft">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -761,7 +732,7 @@ export default function Booked({
                   </svg>
                   <span>
                     Free cancellation ends in{" "}
-                    <span className="font-semibold text-white">
+                    <span className="font-semibold text-ink">
                       {formatLeft(msLeft)}
                     </span>
                   </span>
@@ -769,7 +740,7 @@ export default function Booked({
                 <button
                   type="button"
                   onClick={() => setConfirming(true)}
-                  className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-red-400/40 bg-red-500/10 px-4 text-sm font-semibold text-red-300 transition hover:border-red-400 hover:bg-red-500/20 active:scale-[0.97] sm:w-auto"
+                  className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-brake/35 bg-brake-soft px-4 text-sm font-semibold text-brake transition hover:border-brake/35 hover:bg-brake-soft active:scale-[0.97] sm:w-auto"
                 >
                   Cancel booking
                 </button>

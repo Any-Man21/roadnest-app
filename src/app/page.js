@@ -1,14 +1,17 @@
 import Banner from "@/components/Banner";
 import Stats from "@/components/home/Stats";
-import FleetSection from "@/components/home/FleetWeb";
+import Fleet from "@/components/home/Fleet";
+import Journey from "@/components/home/Journey";
+import Earnings from "@/components/home/Earnings";
 import Reviews from "@/components/home/Reviews";
 import Founder from "@/components/home/Founder";
 import Faq from "@/components/home/Faq";
+import "@/components/home/home.css";
 
 export const metadata = {
-  title: "RoadNest | Premium Car Rentals",
+  title: "RoadNest | Car rentals in Bangladesh",
   description:
-    "Rent premium cars or list your own and earn. Simple booking, transparent pricing, 24/7 support.",
+    "Rent a sedan, SUV, van or sports car by the day, or list your own and keep 90% of every order.",
 };
 
 export default function Home() {
@@ -16,7 +19,9 @@ export default function Home() {
     <main>
       <Banner />
       <Stats />
-      <FleetSection />
+      <Fleet />
+      <Journey />
+      <Earnings />
       <Reviews />
       <Founder />
       <Faq />

@@ -1,0 +1,101 @@
+.rn-footer {
+  background: var(--color-night);
+  color: #fff;
+  /* its cars only drive while it is on screen */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
+}
+.foot-road {
+  position: relative;
+  height: 118px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, #ffffffd9 0 44px, transparent 44px 88px) 0
+      104px / 100% 4px no-repeat,
+    linear-gradient(var(--color-page) 72px, transparent 72px);
+}
+.foot-car {
+  position: absolute;
+  left: 0;
+  width: 170px;
+  will-change: transform;
+}
+.foot-car-a {
+  top: 26px;
+  color: var(--foot-car, #bf2a20);
+  animation: pass 19s linear infinite;
+}
+.foot-car-b {
+  top: 34px;
+  width: 146px;
+  color: var(--color-glow);
+  animation: pass 27s linear -11s infinite;
+}
+@keyframes pass {
+  from {
+    transform: translateX(-200px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+.foot-main {
+  display: grid;
+  gap: 44px 64px;
+  padding-block: 44px 40px;
+}
+.foot-link {
+  color: var(--color-glow);
+  font-weight: 620;
+  text-underline-offset: 3px;
+}
+.foot-link:hover {
+  text-decoration: underline;
+}
+.foot-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.foot-cols ul {
+  margin-top: 6px;
+}
+.foot-cols a,
+.foot-end a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  color: #ffffffcc;
+}
+.foot-cols a:hover,
+.foot-end a:hover {
+  color: var(--color-glow);
+}
+.foot-end {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 16px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid #ffffff26;
+  color: #ffffffcc;
+}
+.rn-footer :focus-visible {
+  outline-color: var(--color-glow);
+}
+@media (min-width: 900px) {
+  .foot-main {
+    grid-template-columns: 1.5fr 1fr;
+    padding-block: 64px 56px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .foot-car-a {
+    transform: translateX(12vw);
+  }
+  .foot-car-b {
+    transform: translateX(62vw);
+  }
+  .foot-car {
+    animation: none;
+  }
+}

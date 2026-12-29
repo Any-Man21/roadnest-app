@@ -247,7 +247,7 @@ export function EditCarDetails({ car, onUpdated }) {
                 {error && (
                   <p
                     role="alert"
-                    className="text-sm text-red-400 md:col-span-2"
+                    className="text-sm text-brake md:col-span-2"
                   >
                     {error}
                   </p>

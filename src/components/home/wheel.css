@@ -1,0 +1,244 @@
+.web {
+  --web: var(--color-sign);
+  position: relative;
+  width: min(100%, 700px);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+[data-theme="dark"] .web {
+  --web: #3aa0ff;
+}
+.web.is-held {
+  cursor: grabbing;
+}
+/* nothing turns while the wheel is off screen */
+.web.is-off :is(.web-spin, .web-node-inner, .web-spiral, .web-pulse) {
+  animation-play-state: paused !important;
+}
+.web-spin {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  animation: web-rot 80s linear infinite;
+}
+.web-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.web-node {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 15%;
+  aspect-ratio: 1;
+  margin: -7.5% 0 0 -7.5%;
+  border-radius: 50%;
+  -webkit-user-drag: none;
+}
+.web-node:hover,
+.web-node:focus-visible {
+  z-index: 6;
+}
+.web-node-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  animation: web-rot-rev 80s linear infinite;
+}
+.web-pop {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.web-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--web) 70%, transparent);
+  border-radius: 50%;
+  background: var(--color-plate);
+  box-shadow: 0 8px 24px #0005;
+  transition:
+    transform 0.35s var(--ease-road),
+    border-color 0.25s;
+}
+.web-node:hover .web-img,
+.web-node:focus-visible .web-img {
+  border-color: var(--web);
+  transform: scale(1.2);
+}
+.web-tip {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  display: grid;
+  max-width: 200px;
+  padding: 8px 13px;
+  border: 1px solid #ffffff24;
+  border-radius: 0.7rem;
+  background: var(--color-night);
+  color: #fff;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.2s,
+    transform 0.25s var(--ease-road);
+}
+.web-tip b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.web-tip span {
+  color: var(--color-glow);
+}
+.web-node:hover .web-tip,
+.web-node:focus-visible .web-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* touch screens have no hover, so the price is always on show */
+.web-price {
+  display: none;
+}
+@media (hover: none) {
+  .web-tip {
+    display: none;
+  }
+  .web-price {
+    position: absolute;
+    bottom: -9px;
+    left: 50%;
+    display: block;
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: var(--color-night);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.4;
+    transform: translateX(-50%);
+  }
+  .web-node {
+    width: 17%;
+    margin: -8.5% 0 0 -8.5%;
+  }
+}
+
+.web-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 18%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.web-hub > * {
+  grid-area: 1 / 1;
+  border: 1px solid color-mix(in srgb, var(--web) 45%, transparent);
+  border-radius: 50%;
+}
+.web-hub-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #0b1626;
+  box-shadow: 0 10px 26px #1f6fe038;
+}
+.web-pulse {
+  animation: web-pulse 2.8s ease-out infinite;
+}
+
+/* phones: let the wheel use the page margins too */
+@media (max-width: 640px) {
+  .web {
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+  }
+}
+
+@keyframes web-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes web-rot-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes web-pulse {
+  from {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes web-dash {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+/* the moving dashes repaint the whole drawing, so phones skip them */
+@media (hover: hover) {
+  .web-spiral {
+    animation: web-dash 6s linear infinite;
+  }
+}
+
+/* as it scrolls into view the cars fly out of the hub, one after another */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .web {
+      view-timeline: --web block;
+    }
+    .web-pop {
+      animation: web-pop linear both;
+      animation-timeline: --web;
+      animation-range: entry calc(12% + var(--i) * 6%) entry
+        calc(50% + var(--i) * 6%);
+    }
+    .web-ring {
+      transform-origin: 50px 50px;
+      animation: web-ring linear both;
+      animation-timeline: --web;
+      animation-range: entry calc(var(--i) * 8%) entry calc(45% + var(--i) * 8%);
+    }
+  }
+}
+@keyframes web-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.1) rotate(-50deg);
+  }
+}
+@keyframes web-ring {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-40deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-spin,
+  .web-node-inner,
+  .web-pulse {
+    animation: none;
+  }
+}
